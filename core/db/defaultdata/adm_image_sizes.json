@@ -1,0 +1,19 @@
+{
+	"actions" : ["update", "insert"],
+	"tableKey": "is_id",
+	"data": [
+		{
+			"is_id": 1,
+			"is_name": "Снимка за администрацията",
+			"is_description": "",
+			"is_width": 160,
+			"is_height": 125,
+			"is_custom_dir": "",
+			"is_resize": 1,
+			"is_autocut": 1,
+			"is_resize_method": "fitAndCrop",
+			"watermark_image": "",
+			"is_set_id": 0
+		}
+	]
+}

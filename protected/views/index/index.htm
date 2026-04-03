@@ -1,0 +1,127 @@
+<a href="javascript:;" class="show-locations-btn" id="show-locations-list">
+	<i class="fa fa-bars" aria-hidden="true"></i>
+</a>
+<div class="flex-container">
+	<div class="locations-list">
+		<?php $this->renderpartial('index/verticalmenu.htm') ?>
+	</div>
+	<div class="data-container<?=empty($this->homeMetrics)?" empty":''?>">
+		<?php 
+			if ($this->homeMetrics){
+			foreach($this->homeMetrics[$this->home_id] as $metric) { ?>
+		<div class="list-item-metrics<?=($metric['metric_feeder'] == 'automatic' && $metric['missed_post'] < 0)?' missed-post':''?>" id="metric_id_<?=$metric['metric_id']?>" data-metricid="<?=$metric['metric_id']?>">
+			<div class="refresh-timer-bar">
+				<div class="seconds-picker"></div>
+				<div class="progress-bar-holder">
+					<div class="progress-bar"></div>
+				</div>
+			</div>
+			<div class="inner-cage">
+				<a class="item-title" href="<?=Application::$baseUrl?>home-<?=$metric['home_id']?>/chart-<?=$metric['metric_id']?>.html"><?=$metric['metric_name']?></a>
+				<?php if (isset($metric['last_value'])) { 
+					$unit = empty($metric['last_value']['metric_unit_short'])?$metric['last_value']['metric_unit']:$metric['last_value']['metric_unit_short'];
+				?>
+				<div class="metric-last-value">
+					<span title="<?=$metric['last_value']['metric_stamp']?>">
+						<span class="measure_value"><?=number_format($metric['last_value']['metric_value'], $metric['metric_percision'])?></span> <?=$unit?>
+					</span>
+					<?php
+						if ($metric['price_applicable']) {
+					?>
+						| <span>
+							<span class="price_value">
+								<?=number_format($metric['last_value']['metric_value'] * $metric['last_value']['price_per_unit'], 2)?>
+							</span>
+							 лв.
+						</span>
+					<?php
+						}
+					?>
+				</div>
+				<?php } ?>
+				<div class="actions-wrapper">
+					<a href="javascript:;" class="<?=($metric['metric_feeder'] == 'manual')?'add_metric_values':'disabled'?>" data-metricid="<?=$metric['metric_id']?>" title="Добавяне на <?=htmlspecialchars($metric['metric_desc'])?> <?=($metric['metric_feeder'] == 'automatic')?'- Автоматично':''?>">
+						<i class="fa fa-plus-circle fa-3" aria-hidden="true"></i>
+					</a>
+					<a href="<?=Application::$baseUrl?>home-<?=$metric['home_id']?>/chart-<?=$metric['metric_id']?>.html" data-metricid="<?=$metric['metric_id']?>" title="Графика за <?=htmlspecialchars($metric['metric_desc'])?>">
+						<i class="fa fa-bar-chart fa-3" aria-hidden="true"></i>
+					</a>
+					<a href="<?=Application::$baseUrl?>home-<?=$metric['home_id']?>/list-<?=$metric['metric_id']?>.html" data-metricid="<?=$metric['metric_id']?>" title="Списък на <?=htmlspecialchars($metric['metric_desc'])?>">
+						<i class="fa fa-list fa-3" aria-hidden="true"></i>
+					</a>
+					<a href="javascript:;" class="get_metric_key" data-metricid="<?=$metric['metric_id']?>" title="Api key за<?=htmlspecialchars($metric['metric_desc'])?>">
+						<i class="fa fa-key fa-3" aria-hidden="true"></i>
+					</a>
+					<a href="javascript:;" class="show_options_popup" data-metricid="<?=$metric['metric_id']?>" title="Параметри за <?=htmlspecialchars($metric['metric_desc'])?>">
+						<i class="fa fa-cog fa-3" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+		</div>
+		<?php }} else { ?>
+		<div class="empty-list">
+			Няма добавени метрики.
+		</div>
+		<?php } ?>
+	</div>
+</div>
+<a href="javascript:;" class="large-action-buttons add-metric-btn">
+	<i class="fa fa-plus-circle" aria-hidden="true"></i>
+</a>
+
+<script type="text/javascript"> 
+	$(document).ready(function(){
+		
+		var uiObj = new UI({
+			"selectors": {
+				"actionMenuInvoker": [
+					'.vertical-submenu-item'
+				],
+				"addValuesSelectors": [
+					".add_metric_values"
+				]
+			},
+			"afterAddToDB": function(result){
+				$("#metric_id_"+result.data.metric_data.metric_id).find(".measure_value").text(parseFloat(result.data.metric_data.metric_value).toFixed(parseInt(result.data.metric_info.metric_percision)));
+				let price_value = parseFloat(result.data.metric_data.metric_multiplier) * parseFloat(result.data.metric_data.metric_value) * parseFloat(result.data.metric_data.price_per_unit);
+				$("#metric_id_"+result.data.metric_data.metric_id).find(".price_value").text(price_value.toFixed(2));
+			}
+		});
+		
+		
+		uiObj.setMetricDataObj(
+			new Metricdata({
+				"rootUrl": jsVars.rootUrl
+			})
+		)
+		
+		$("#show-locations-list").click(function(){
+			$(".locations-list").toggleClass("shown");
+			$("#show-locations-list").toggleClass("hidden");
+		});
+		
+		$(".locations-list, #show-locations-list").click(function(e){
+			e.stopPropagation();
+		});
+		
+		let metricPrefs = new MetricPreferences();
+		metricPrefs.setComponentsBuilder(new ComponentsBuilder());
+		metricPrefs.setInvocationEvent('.show_options_popup');
+		console.log(metricPrefs);
+		
+		$(".list-item-metrics").refreshMeterBar({
+			endpoint: `${jsVars.rootUrl}api/getlastmetricvalue/metricid/`,
+		});
+		
+		/*
+		$("body").click(function(){
+			uiObj.hideLocationsList();
+			uiObj.removeActionsMenu();
+		});
+		
+		$( ".locations-list" ).on( "swipeleft", function(){
+			uiObj.hideLocationsList();
+		});
+		*/
+	});
+</script>

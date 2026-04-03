@@ -1,0 +1,38 @@
+#menuWrapper {background:#fff; overflow:hidden; float:left; width:240px; border: solid 1px #efefef; overflow:auto; }
+.treeMenu {padding:5px; margin:0; list-style:none;}
+.treeMenu li {}
+.treeMenu li ul {padding-left:15px;}
+.treeMenu li {white-space: nowrap;}
+.treeMenu li a.branchName {background: url('images/tree_sprite.png') 0 -22px no-repeat; padding: 4px 0px 4px 25px; color:#666; text-decoration:none;}
+.treeMenu li a.branchName span {padding:3px;}
+.treeMenu li a.branchName span.selected {background:#dfdfdf; padding:3px;}
+.treeMenu li a.branchImage {display: inline-block; width:8px; height:10px; background: url('images/tree_sprite.png') 0 0 no-repeat; margin:10px 5px 0 0;}
+.treeMenu li a.branchImage.withChilds {}
+.treeMenu li a.branchImage.withChilds.expandedBranch {background-position:-2px -12px;}
+.treeMenu li a.branchImage.withChilds.expandedBranch:hover {background-position:-14px -12px;}
+.treeMenu li a.branchImage.noChilds {background:none;}
+
+.clr {clear:both;}
+
+#contextMenu {background:#f6f6f6; border:solid 1px #e6e6e6; padding:5px; box-shadow:2px 2px 3px #666666; position:absolute; z-index:50}
+#contextMenu ul {list-style:none; padding:0;}
+#contextMenu ul li {}
+#contextMenu ul li.separator {padding:3px 0;}
+#contextMenu ul li.separator hr { border:solid 1px #ddd;}
+#contextMenu ul li a {text-decoration:none; display:block; padding:3px 10px; color:#787878;}
+#contextMenu ul li a:hover {background-color:#e9e9e9;}
+#contextMenu ul li a.withSubMenu {background-repeat: no-repeat; background-position: right center; background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAJCAYAAAAPU20uAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHFJREFUeNpirCwvZ2ZgYPjLgAMwAfFqIE7Dp0AUiGcC8TEg1sWmgB/KtgTiM0DcDsScyAqYkTSwAXEFEF8FYm+YAh4sVksAsT1IAwuycVDfLADieiB+ChJggRoLAmuAuAaIbyIbBVJwCipxCps3AQIMAAfMEAAoZaYTAAAAAElFTkSuQmCC);}
+#contextMenu ul li a.activated {background:#C9E8F3;}
+#contextMenu ul li a.withSubMenu:hover {background-color:#e9e9e9; background-repeat: no-repeat; background-position: right center; background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAJCAYAAAAPU20uAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHFJREFUeNpirCwvZ2ZgYPjLgAMwAfFqIE7Dp0AUiGcC8TEg1sWmgB/KtgTiM0DcDsScyAqYkTSwAXEFEF8FYm+YAh4sVksAsT1IAwuycVDfLADieiB+ChJggRoLAmuAuAaIbyIbBVJwCipxCps3AQIMAAfMEAAoZaYTAAAAAElFTkSuQmCC);}
+#contextMenu ul li ul.submenu {position:absolute; margin:-20px 0 0 148px; background:#f6f6f6; border:solid 1px #e6e6e6;  box-shadow:2px 2px 3px #666666;}
+#contextMenu ul li:hover  ul.submenu {display:block;}
+#contextMenu ul li ul.submenu li {}
+#contextMenu ul li ul.submenu li a {padding-left:17px;}
+#contextMenu ul li ul.submenu li a.selected {padding-left:17px; background-position: 5px center; background-repeat:no-repeat; background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAJCAYAAAALpr0TAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHdJREFUeNpi7OjoYMAD0oAYpMCVhYCimUCcDsRnmXAocoEq6gTiWSABJqjgKigNAkpQ/lkgroDpBCk0BuJQqKQg1CRBqJUMyAphxoMkd0NNroCaiKKQAaqYAWr6e5i7sCm8B8SroewKqGKsChmgpphgMw0EAAIMANpuFr4JSWGwAAAAAElFTkSuQmCC);
+
+
+/*
+#treeMenu li.firstBranch.expandedBranch a.branchName {float:left; background: url('images/tree_sprite.png') 0 -22px no-repeat; padding: 4px 0px 4px 25px;}
+#treeMenu li.firstBranch.expandedBranch a.branchImage {float:left; width:8px; height:8px; background: url('images/tree_sprite.png') -2px -12px no-repeat; margin:10px 5px 0 0;}
+#treeMenu li.firstBranch.expandedBranch a.branchImage:hover {background-position: -14px -12px;}
+*/

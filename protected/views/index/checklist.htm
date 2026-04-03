@@ -1,0 +1,44 @@
+<a href="javascript:;" class="show-locations-btn" id="show-locations-list">
+	<i class="fa fa-bars" aria-hidden="true"></i>
+</a>
+<div class="flex-container">
+	<div class="locations-list">
+		<?php $this->renderpartial('index/verticalmenu.htm') ?>
+	</div>
+	<div class="data-container checklist-container">
+		<div class="info-bar">
+			<ul class="bread-crumbs">
+				<?php foreach($this->breadCrumbs as $item) { ?>
+				<li>
+					<a <?=isset($item['url'])?'href="'.$item['url'].'"':''?>><?=$item['title']?></a>
+				</li>
+				<li class="bread-crumbs-separator"></li>
+				<?php } ?>
+			</ul>
+		</div>
+	</div>
+</div>
+<a href="javascript:;" class="large-action-buttons add-metric-btn" data-checklistid="<?=$this->checklist_id?>" >
+	<i class="fa fa-plus-circle" aria-hidden="true"></i>
+</a>
+<a href="javascript:;" class="large-action-buttons mass-delete-rows-btn hidden" data-checklistid="<?=$this->checklist_id?>" >
+	<i class="fa fa-trash-o" aria-hidden="true"></i>
+</a>
+
+<script>
+$(document).ready(function(){
+	uiObj = new UI({
+		"selectors": {
+			"actionMenuInvoker": [
+				'.vertical-submenu-item'
+			],
+			"addValuesSelectors": [
+				".add_metric_values"
+			],
+		},
+		"afterAddToDB": function(result){
+			
+		}
+	});
+});
+</script>

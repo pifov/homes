@@ -1,0 +1,57 @@
+ <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Description" content=""/>
+<meta name="Title" content="Site administration"/>
+<title>Site administration</title>
+
+<?php 
+	echo Application::$_js->jsHtml();
+	echo Application::$_css->cssHtml();
+?>
+
+</head>
+<body>
+	<div id="mainDiv">
+		<div class="infoRow">
+			<ul>
+				<li><strong><?=$this->lang->getText('Потребител', 'admin', 0, 'bg_BG')?>:</strong> <?=Application::$_loggeduser->userinfo['user_name']?></li>
+				<li><strong><?=$this->lang->getText('База данни', 'admin', 0, 'bg_BG')?>:</strong> <?=DB_NAME?></li>
+			</ul>
+		</div>
+		<div class="mainMenu">
+			<ul>
+				<?php foreach($this->adminmenu as $val){ ?>
+				<li>
+					<a href="<?=Application::$_config->ROOTURL.$val[1]?>" <?=(Application::$_params->action == $val[1])?'class="current"':''?>>
+						<span class="sprite"></span><?=$val[0]?>
+					</a>
+					<?php if ( isset( $val['submenu'] ) ) { ?>
+						<ul class="submenu">
+					<?php foreach( $val['submenu'] as $submenu ) { ?>
+						<li>
+							<a href="<?=Application::$_config->ROOTURL.$submenu[1]?>" <?=(Application::$_params->action == $submenu[1])?'class="current"':''?>>
+								<span class="sprite"></span><?=$submenu[0]?>
+							</a>
+						</li>
+					<?php } ?>
+						</ul>
+					<?php } ?>
+				</li>
+				<?php } ?>
+			</ul>
+		</div>
+		<?=$this->contents?>
+		<div id="siteBottom">
+		
+		</div>
+		<div id="footer">
+		
+		</div>
+	</div>
+	<?php
+		echo Application::$_js->jsHtml('bottom');
+	?>
+</body>
+</html>

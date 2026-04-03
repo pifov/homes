@@ -1,0 +1,25 @@
+<div id="contents">
+	<div class="contentsInnerWrapperNoMenu" id="contentsWrapper">
+		<button onclick="textsObj.saveTexts()"><?=$this->lang->getText('Запис', 'admin', 0, 'bg_BG')?></button>
+		<?php foreach($this->siteTexts as $groupKey => $group) {?>
+			<table class="langTable">
+			<tr><th colspan="<?=count($this->adminLangs)?>" class="group"><?=$groupKey?></th></tr>
+			<tr>
+			<?php foreach($this->adminLangs as $lngkey => $lang) { ?>
+				<th><?=$lang?></th>
+			<?php } ?>
+			</tr>
+			<?php foreach($group as $key => $texts) { ?>
+			<tr>
+			<?php foreach($this->adminLangs as $lngkey => $lang) {
+				$fieldId = 'lang-'.$groupKey.'-'.$lngkey.'-'.$key.'-'.((isset($texts[$lngkey]['id']))?$texts[$lngkey]['id']:'');
+			?>
+				<td><input type="text" class="textInputs" id="<?=$fieldId?>" value="<?=isset($texts[$lngkey]['site_text'])?$texts[$lngkey]['site_text']:''?>" /></td>
+			<?php } ?>
+			</tr>
+			<?php } ?>
+			</table>
+		<?php } ?> 
+	</div>
+	<br class="clr" />
+</div>

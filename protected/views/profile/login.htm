@@ -1,0 +1,32 @@
+<div class="block_wrapper">
+	<div class="block_title">Вход</div>
+	<div class="block_body">
+		<div>
+			<input type="text" id="loginFld" placeholder="потребителско име" />
+		</div>
+		<div>
+			<input type="password" id="passwordFld" placeholder="парола" />
+		</div>
+	</div>
+	<div class="block_buttons">
+		<div class="checkbox_remember_me_wrapper">
+			<input id="formKeyLogin" type="hidden" />
+			<input type="checkbox" id="remember_me" class="hidden_check" />
+			<label for="remember_me" class="remember_me_check">запомни ме</label>
+		</div>
+		<button type="button">ВХОД</button>
+	</div>
+	<!-- <a href="<?=Application::$baseUrl?>createprofile.html">регистрация</a> -->
+</div>
+
+<script>
+	let profile = new Profile({
+		"emailField": $("#loginFld"),
+		"passwordFields": $("#passwordFld")
+	});
+	
+	let uiObj = new UI();
+	
+	profile.tryLogin
+	
+</script>

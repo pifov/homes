@@ -1,0 +1,37 @@
+<div class="date-time-container">
+	<?=date('d.m.Y H:i:s')?>
+</div>
+<ul class="vertical-menu">
+<li class="list-item" id="check_lists">
+	<a href="<?=Application::$baseUrl?>checklists.html" title="Списъци с отметки" class="as-button">
+		<span>Списъци с отметки</span>
+	</a>
+</li>
+<?php foreach($this->entities['rows'] as $home) {?>
+	<li class="list-item">
+		<a href="<?=Application::$baseUrl?>home-<?=$home['home_id']?>.html" title="<?=htmlspecialchars($home['home_name'])?>" class="as-button">
+			<span><?=$home['home_name']?></span>
+		</a>
+		<?php if ($this->homeMetrics && array_key_exists($home['home_id'], $this->homeMetrics)) { ?>
+		<ul class="vertical-submenu">
+			<?php foreach($this->homeMetrics[$home['home_id']] as $metric) { 
+				if ($metric['home_id'] != $home['home_id']) {
+					continue;
+				}
+			?>
+			<li class="vertical-submenu-item<?=($metric['metric_feeder'] == 'automatic' && $metric['missed_post'] < 0)?' missed-post':''?> as-button" 
+				data-home="<?=$home['home_id']?>" 
+				data-metric="<?=$metric['metric_id']?>"
+				data-feeder="<?=$metric['metric_feeder']?>"
+				data-desc="<?=htmlspecialchars($metric['metric_desc'])?>"
+			>
+				<a href="<?=Application::$baseUrl?>home-<?=$home['home_id']?>chart-<?=$metric['metric_id']?>.html">
+					<span><?=$metric['metric_name']?></span>
+				</a>
+			</li>
+			<?php } ?>
+		</ul>
+		<?php } ?>
+	</li>
+<?php } ?>
+</ul>

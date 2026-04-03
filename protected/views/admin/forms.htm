@@ -1,0 +1,19 @@
+<div id="contents">
+	<div id="menuOutsideWrapper">
+		<div id="menuWrapper"></div>
+	</div>	
+	<div class="contentsInnerWrapper" id="cinWrp">
+		<label for="formName"><?=$this->lang->getText('Наименование на формата', 'admin', 0, 'bg_BG')?></label> <input class="regularInput w250" type="text" id="formName" value="<?=$this->lang->getText('Нова форма', 'admin', 0, 'bg_BG')?>" /> <button type="button" onclick="javascript:fObj.addForm()"><?=$this->lang->getText('Добави форма', 'admin', 0, 'bg_BG')?></button>
+		<div class="formsContainer" id="formsContainer"></div>
+		<div id="errorsWrapper"></div>
+		<div id="buttonsRow"><button type="button" onclick="javascript:fObj.saveForms()"><?=$this->lang->getText('Запис', 'admin', 0, 'bg_BG')?></button></div>
+	</div>
+	<br class="clr" />
+</div>
+<script type="text/javascript">
+	<!--
+	$(document).ready(function(){
+		tree.init({expandedLevels: 6});
+	});
+	//-->
+</script>	

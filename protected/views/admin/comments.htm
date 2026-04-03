@@ -1,0 +1,15 @@
+<div id="contents">
+	<div class="contentsInnerWrapperNoMenu" id="contentsWrapper">
+		<table class="listTable"><tr><th style="width:120px;">Дата и час</th><th style="width:180px;">Потребител</th><th>Коментар</th><th></th><th></th><tr>
+		<?php foreach($this->comments as $com){?>
+			<tr class="" id="com<?=$com['id']?>"><td><?=$com['ctime']?></td>
+				<td><?=$com['more_info']['profile_user_name']?></td>
+				<td><?=$com['comment']?></td>
+				<td style="width:25px;"><input onclick="commentObj.toggleActive(<?=$com['id']?>, $(this))" type="checkbox" <?=($com['active'] == 1)?'checked="checked"':''?> /></td>
+				<td style="width:55px;"><button onclick="commentObj.deleteComment(<?=$com['id']?>)" type="button">Изтриване</button></td>
+			</tr>
+		<?php } ?>
+		</table>
+	</div>
+	<br class="clr" />
+</div>

@@ -1,0 +1,95 @@
+<div id="contents">
+	<div class="contentsInnerWrapperNoMenu" id="contentsWrapper">
+		<div class="itemsBlock">
+			<h2><?=$this->lang->getText('БАЗА ДАННИ', 'admin', 0, 'bg_BG')?></h2>
+			<br/><br/>
+			<table class="w96p ma">
+				<tr>
+					<td><?=$this->lang->getText('Изчистване на базата данни', 'admin', 0, 'bg_BG')?></td>
+					<td class="w40 tc" id="clearDbSteps"></td>
+					<td class="w40"><div class="preloader24x24 dn clearDBPreloader"></div></td>
+					<td class="w80 tr"><button onclick="javascript:admin.startClearDB($(this))"><?=$this->lang->getText('Изчистване', 'admin', 0, 'bg_BG')?></button></td>
+				</tr>
+			</table>
+			<br/><br/>
+			<table class="listTable w96p ma">
+				<tr>
+					<th class="tableHead <?=!empty( $this->dbMessages )?'error':''?> noborder"><?=$this->lang->getText('Структура на базата данни', 'admin', 0, 'bg_BG')?></th>
+					<th class="tableHead <?=!empty( $this->dbMessages )?'error':''?> w40 tc noborder" id="fixDbSteps"></th>
+					<th class="tableHead <?=!empty( $this->dbMessages )?'error':''?> w40 noborder"><div class="preloader24x24 dn fixDBPreloader"></div></th>
+					<th class="tableHead <?=!empty( $this->dbMessages )?'error':''?> w130 noborder tr">
+						<?php if ( !empty( $this->dbMessages ) ){ ?>
+						<button onclick="javascript:admin.startDBFix($(this))"><?=$this->lang->getText('Поправка на базата', 'admin', 0, 'bg_BG')?></button>
+						<?php } else { ?>
+							<span class="greenCheckmark"></span>
+						<?php } ?>
+					</th>
+				</tr>
+				<?php 
+					$tName = '';
+					foreach($this->dbMessages as $tableName => $messages ) {
+						if ( $tName != $tableName ) {
+				?>
+				<tr>
+					<td class="tableNameCell" colspan="4"><?=$this->lang->getText('Таблица', 'admin', 0, 'bg_BG')?>: <?=$tableName?></td>
+				</tr>
+				<?php 
+					$tName = $tableName;
+					} 
+					foreach( $messages as $msg ){
+				?>
+					<tr>
+						<td class="messageCell" colspan="4"><?=$msg?></td>
+					</tr>
+				
+				<?php }} ?>
+			</table>
+			<br/><br/>
+			<table class="listTable w96p ma">
+				<tr>
+					<th class="tableHead <?=!empty( $this->configMessages )?'error':''?> noborder"><?=$this->lang->getText('Структура на Config.php', 'admin', 0, 'bg_BG')?></td>
+					<th class="tableHead <?=!empty( $this->configMessages )?'error':''?> w40 tc noborder" id="fixDbSteps"></th>
+					<th class="tableHead <?=!empty( $this->configMessages )?'error':''?> w40 noborder"><div class="preloader24x24 dn fixDBPreloader"></div></th>
+					<th class="tableHead <?=!empty( $this->configMessages )?'error':''?> w130 noborder tr">
+						<?php if ( !empty( $this->configMessages ) ){ ?>
+							<span class="redXmark"></span>
+						<?php } else { ?>
+							<span class="greenCheckmark"></span>
+						<?php } ?>
+					</th>
+				</tr>
+				<?php if ( !empty( $this->configMessages ) ){ ?>
+				<tr>
+					<td class="messageCell" colspan="4" ><?=$this->configMessages?></td>
+				</tr>
+				<?php } ?>
+			</table>
+			<br/><br/>
+			<?php if ( $this->defaultDataMessages ) {?>
+			<table class="listTable w96p ma">
+				<tr>
+					<th class="tableHead <?=!empty( $this->defaultDataMessages )?'error':''?> noborder"><?=$this->lang->getText('Данни по подразбиране', 'admin', 0, 'bg_BG')?></td>
+					<th class="tableHead <?=!empty( $this->defaultDataMessages )?'error':''?> w40 tc noborder" id="fixDbSteps"></th>
+					<th class="tableHead <?=!empty( $this->defaultDataMessages )?'error':''?> w40 noborder"><div class="preloader24x24 dn fixDBPreloader"></div></th>
+					<th class="tableHead <?=!empty( $this->defaultDataMessages )?'error':''?> w130 noborder tr">
+						<?php if ( !empty( $this->defaultDataMessages ) ){ ?>
+							<button onclick="javascript:admin.startDefaultDataFix($(this))"><?=$this->lang->getText('Поправка на данните', 'admin', 0, 'bg_BG')?></button>
+						<?php } else { ?>
+							<span class="greenCheckmark"></span>
+						<?php } ?>
+					</th>
+				</tr>
+				<?php if ( !empty( $this->defaultDataMessages ) ){
+					foreach( $this->defaultDataMessages as $message ) {
+				?>
+				<tr>
+					<td class="messageCell" colspan="4" ><?=$message?></td>
+				</tr>
+				<?php }} ?>
+			</table>
+			<br/><br/>
+			<?php } ?>
+		</div>
+	</div>
+	<br class="clr" />
+</div>

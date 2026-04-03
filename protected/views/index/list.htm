@@ -1,0 +1,92 @@
+<a href="javascript:;" class="show-locations-btn" id="show-locations-list">
+	<i class="fa fa-bars" aria-hidden="true"></i>
+</a>
+<div class="flex-container">
+	<div class="locations-list">
+		<?php $this->renderpartial('index/verticalmenu.htm') ?>
+	</div>
+	<div class="data-container">
+		<div class="info-bar">
+			<ul class="bread-crumbs">
+				<?php foreach($this->breadCrumbs as $item) { ?>
+				<li>
+					<a <?=isset($item['url'])?'href="'.$item['url'].'"':''?>><?=$item['title']?></a>
+				</li>
+				<li class="bread-crumbs-separator"></li>
+				<?php } ?>
+			</ul>
+		</div>
+		<?php if ($this->metricRelation) {?>
+		<div class="list-options">
+			<span class="relations-title">Връзки</span>
+			<?php foreach($this->relations_results as $item) { ?>
+				<div>
+					<span><?=$item['name']?>: </span><span><?=$item['value']?> €</span>
+				</div>
+			<?php } ?>
+		</div>
+		<?php } ?>
+		<div class="list-options">
+			<label for="grouping_select">Групиране</label>
+			<select id="grouping_select">
+				<option value=""></option>
+				<?php foreach($this->grouping_options as $key => $val) { ?>
+				<option <?=$key==$this->grouping?'selected="selected"':''?> value="<?=$key?>"><?=$val?></option>
+				<?php } ?>
+			</select>
+		</div>
+		<table class="list-table">
+			<thead id="table_head">
+
+			</thead>
+			<tbody id="table_body">
+			</tbody>
+		</table>
+	</div>
+</div>
+<a href="javascript:;" class="large-action-buttons add-metric-btn add_metric_values" data-metricid="<?=$this->metric_id?>" >
+	<i class="fa fa-plus-circle" aria-hidden="true"></i>
+</a>
+<a href="javascript:;" class="large-action-buttons mass-delete-rows-btn hidden" data-metricid="<?=$this->metric_id?>" >
+	<i class="fa fa-trash-o" aria-hidden="true"></i>
+</a>
+
+<div class="summary-values-panel hidden">
+</div>
+<script>
+$(document).ready(function(){
+	let metric_id = <?=$this->metric_id?>;
+	let grouping = '<?=$this->grouping?>';
+	let listObj = new ListManager(metric_id);
+	listObj.setSlice(0);
+	listObj.setGrouping(grouping);
+	listObj.loadData(function(resultData){
+		listObj.renderTable(resultData.metric_data, resultData.metric_info);
+	});
+	
+	uiObj = new UI({
+		"selectors": {
+			"actionMenuInvoker": [
+				'.vertical-submenu-item'
+			],
+			"addValuesSelectors": [
+				".add_metric_values"
+			],
+		},
+		"afterAddToDB": function(result){
+			if (metric_id == parseInt(result.data.metric_data.metric_id)) {
+				listObj.assembleRow(result.data.metric_data, result.data.metric_info, 'before');
+			}
+		}
+	});
+
+	uiObj.setMetricDataObj(
+		new Metricdata({
+			"rootUrl": jsVars.rootUrl
+		})
+	);
+	
+	listObj.setUIManager(uiObj);
+	
+});
+</script>

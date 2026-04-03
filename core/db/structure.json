@@ -1,0 +1,815 @@
+{
+	"global": {
+		"charset": "utf8",
+		"collate": "utf8_general_ci",
+		"engine": "InnoDB"
+	},
+	"tables": [
+		{
+			"name": "adm_dropdowns",
+			"columns": [
+				{
+					"name": "list_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "list_num",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "list_name",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(5)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"list_id"
+			]
+		},
+		{
+			"name": "adm_dropdown_details",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "list_item_num",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "list_item_name",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				},
+				{
+					"name": "list_item_desc",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(5)",
+					"Null": "NO"
+				},
+				{
+					"name": "list_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "parent_list_item_num",
+					"Type": "int(11)",
+					"Null": "YES"
+				}
+			],
+			"PK": [
+				"list_item_num"
+			]
+		},
+		{
+			"name": "adm_filters",
+			"columns": [
+				{
+					"name": "filter_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment",
+					"autoIncInitVal": 1
+				},
+				{
+					"name": "filter_name",
+					"Type": "varchar(80)",
+					"Null": "NO"
+				},
+				{
+					"name": "active",
+					"Type": "tinyint(1)",
+					"Null": "NO",
+					"Default": "0"
+				}
+			],
+			"PK": [
+				"filter_id"
+			]
+		},
+		{
+			"name": "adm_filtersgroup_relation",
+			"columns": [
+				{
+					"name": "group_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "filter_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"group_id",
+				"filter_id"
+			]
+		},
+		{
+			"name": "adm_filter_groups",
+			"columns": [
+				{
+					"name": "group_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "group_name",
+					"Type": "varchar(50)",
+					"Null": "NO"
+				},
+				{
+					"name": "active",
+					"Type": "tinyint(1)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"group_id"
+			]
+		},
+		{
+			"name": "adm_forms",
+			"columns": [
+				{
+					"name": "form_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "form_name",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"form_id"
+			]
+		},
+		{
+			"name": "adm_form_fields",
+			"columns": [
+				{
+					"name": "field_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "field_name",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_key",
+					"Type": "varchar(40)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_type_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_option_id",
+					"Type": "tinyint(4)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_shown",
+					"Type": "tinyint(1)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_mandatory",
+					"Type": "tinyint(1)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_multiply",
+					"Type": "tinyint(1)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_order",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_group",
+					"Type": "tinyint(4)",
+					"Null": "NO"
+				},
+				{
+					"name": "field_style",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "form_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"field_id"
+			]
+		},
+		{
+			"name": "adm_form_fields_type",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "field_type_name",
+					"Type": "varchar(50)",
+					"Null": "NO"
+				},
+				{
+					"name": "js_object_name",
+					"Type": "varchar(50)",
+					"Null": "YES"
+				},
+				{
+					"name": "storage_column_name",
+					"Type": "varchar(50)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_gallery_desc",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "tree_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(10)",
+					"Null": "NO"
+				},
+				{
+					"name": "gallery_title",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "gallery_desc",
+					"Type": "text",
+					"Null": "NO"
+				},
+				{
+					"name": "gallery_type_id",
+					"Type": "int(11)",
+					"Null": "YES",
+					"Default": "0"
+				},
+				{
+					"name": "gallery_watch_count",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Default": "0"
+				},
+				{
+					"name": "gallery_rating",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Default": "0"
+				},
+				{
+					"name": "gallery_stamp",
+					"Type": "timestamp",
+					"Null": "NO",
+					"Default": "CURRENT_TIMESTAMP"
+				},
+				{
+					"name": "gallery_active",
+					"Type": "tinyint(4)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_image_sets",
+			"columns": [
+				{
+					"name": "set_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "set_name",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "set_desc",
+					"Type": "text",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_image_sizes",
+			"columns": [
+				{
+					"name": "is_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "is_name",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_description",
+					"Type": "text",
+					"Null": "NO"
+				},
+				{
+					"name": "is_width",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_height",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_custom_dir",
+					"Type": "varchar(400)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_resize",
+					"Type": "varchar(30)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_autocut",
+					"Type": "tinyint(4)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_resize_method",
+					"Type": "varchar(50)",
+					"Null": "NO"
+				},
+				{
+					"name": "watermark_image",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				},
+				{
+					"name": "is_set_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_media",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "tree_id",
+					"Type": "int(11) unsigned",
+					"Null": "NO"
+				},
+				{
+					"name": "media_link",
+					"Type": "varchar(200)",
+					"Null": "YES"
+				},
+				{
+					"name": "media_source_id",
+					"Type": "int(11)",
+					"Null": "YES"
+				},
+				{
+					"name": "media_keywords",
+					"Type": "varchar(255)",
+					"Null": "YES"
+				},
+				{
+					"name": "media_stamp",
+					"Type": "timestamp",
+					"Null": "NO",
+					"Default": "CURRENT_TIMESTAMP"
+				},
+				{
+					"name": "media_type",
+					"Type": "varchar(50)",
+					"Null": "YES"
+				},
+				{
+					"name": "media_order",
+					"Type": "int(11)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_media_files",
+			"columns": [
+				{
+					"name": "file_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "media_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "file_size_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "file_type",
+					"Type": "varchar(50)",
+					"Null": "YES"
+				},
+				{
+					"name": "file_dir",
+					"Type": "varchar(150)",
+					"Null": "NO"
+				},
+				{
+					"name": "file_name",
+					"Type": "varchar(200)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_media_info",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "media_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(10)",
+					"Null": "NO"
+				},
+				{
+					"name": "media_title",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "media_desc",
+					"Type": "text",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_storage",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "cstamp",
+					"Type": "timestamp",
+					"Null": "NO",
+					"Default": "CURRENT_TIMESTAMP"
+				},
+				{
+					"name": "user_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "tree_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "item_details_json",
+					"Type": "text",
+					"Null": "YES"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_storage_details",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "storage_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "form_field_id",
+					"Type": "int(11)",
+					"Null": "YES"
+				},
+				{
+					"name": "form_field_name",
+					"Type": "varchar(100)",
+					"Null": "YES"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(5)",
+					"Null": "YES"
+				},
+				{
+					"name": "group_id",
+					"Type": "tinyint(4)",
+					"Null": "NO",
+					"Default": "0"
+				},
+				{
+					"name": "value1",
+					"Type": "int(11)",
+					"Null": "YES"
+				},
+				{
+					"name": "value2",
+					"Type": "double",
+					"Null": "YES"
+				},
+				{
+					"name": "value3",
+					"Type": "varchar(255)",
+					"Null": "YES"
+				},
+				{
+					"name": "value4",
+					"Type": "text",
+					"Null": "YES"
+				},
+				{
+					"name": "value5",
+					"Type": "timestamp",
+					"Null": "YES"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_tree_settings",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "tree_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "form_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "adm_users",
+			"columns": [
+				{
+					"name": "user_id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "user_name",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				},
+				{
+					"name": "user_pass",
+					"Type": "varchar(100)",
+					"Null": "NO"
+				},
+				{
+					"name": "user_mail",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "create_date",
+					"Type": "timestamp",
+					"Null": "NO",
+					"Default": "CURRENT_TIMESTAMP"
+				},
+				{
+					"name": "rights",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "active",
+					"Type": "tinyint(4)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "site_texts",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11)",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(5)",
+					"Null": "NO"
+				},
+				{
+					"name": "key",
+					"Type": "varchar(50)",
+					"Null": "YES"
+				},
+				{
+					"name": "alternative_key",
+					"Type": "varchar(50)",
+					"Null": "YES"
+				},
+				{
+					"name": "site_text",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "group",
+					"Type": "varchar(50)",
+					"Null": "NO"
+				},
+				{
+					"name": "tree_id",
+					"Type": "int(11)",
+					"Null": "YES"
+				},
+				{
+					"name": "user_rights",
+					"Type": "int(11)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		},
+		{
+			"name": "tree_table",
+			"columns": [
+				{
+					"name": "id",
+					"Type": "int(11) unsigned",
+					"Null": "NO",
+					"Extra": "auto_increment"
+				},
+				{
+					"name": "lang",
+					"Type": "varchar(5)",
+					"Null": "NO"
+				},
+				{
+					"name": "branch_name",
+					"Type": "varchar(120)",
+					"Null": "NO"
+				},
+				{
+					"name": "branch_order",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "add_date",
+					"Type": "timestamp",
+					"Null": "NO",
+					"Default": "CURRENT_TIMESTAMP"
+				},
+				{
+					"name": "parent_id",
+					"Type": "int(11)",
+					"Null": "NO"
+				},
+				{
+					"name": "tree_path",
+					"Type": "varchar(255)",
+					"Null": "NO"
+				},
+				{
+					"name": "visible",
+					"Type": "tinyint(4)",
+					"Null": "NO"
+				},
+				{
+					"name": "tree_type",
+					"Type": "varchar(30)",
+					"Null": "NO"
+				}
+			],
+			"PK": [
+				"id"
+			]
+		}
+	]	
+}

@@ -1,0 +1,21 @@
+/* INPUT COMPONENT START */
+
+.input-component-wraper {
+	width: 100%;
+	margin-bottom: 10px;
+}
+.input-component-wraper label {
+	display: inline-block;
+}
+
+.input-component-wraper select,
+.input-component-wraper input {
+	border: solid 1px #515151;
+	height: 30px;
+	color: #515151;
+	font-size: 15px;
+	padding-left: 5px;
+}
+
+
+/* INPUT COMPONENT END */

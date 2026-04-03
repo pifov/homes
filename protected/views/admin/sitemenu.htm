@@ -1,0 +1,20 @@
+<div id="contents">
+	<div id="menuOutsideWrapper">
+		<div id="menuWrapper"></div>
+	</div>	
+	<div class="contentsInnerWrapper" id="cinWrp">
+		<label for="formName"><?=$GLOBALS['adminTexts'][4]?></label> <input class="regularInput w250" type="text" id="formName" value="Форма" /> <button type="button" onclick="javascript:formsObj.addForm()"><?=$GLOBALS['adminTexts'][5]?></button> 
+		<div class="formsContainer" id="formsContainer"></div>
+		<div id="errorsWrapper"></div>
+		<div id="buttonsRow"><button type="button" onclick="javascript:formsObj.saveForms()">Запис</button></div>
+	</div>
+	<br class="clr" />
+</div>
+<script type="text/javascript">
+	<!--
+	$(document).ready(function(){
+		tree.treetype = 'site_menu';
+		tree.init({expandedLevels: 3});
+	});
+	//-->
+</script>	

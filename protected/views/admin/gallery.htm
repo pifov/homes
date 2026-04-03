@@ -1,0 +1,28 @@
+<div id="contents">
+	<div id="menuOutsideWrapper">
+		<div id="menuWrapper"></div>
+	</div>	
+	<div class="contentsInnerWrapper" id="cinWrp">
+		<div class="formWrapper">
+			<form id="postForm" action="<?=Application::$_config->ROOTURL?>admin/addmedia" target="postIframe" method="POST" enctype="multipart/form-data" name="postForm">
+				<input name="fileFld1" type="file" id="fileFld1" class="dn" />
+				<input name="tree_id" type="hidden" id="treeid" />
+				<span class="addtitle">Добавяне:</span> <a href="javascript:;" onclick="javascript:gallery.addMediaItem()" class="addImagesButton">Снимка</a> <div class="preloaderWrapper"><div id="uploadPreloader" class="preloader24x24 dn"></div></div>
+				<a href="javascript:;" onclick="javascript:gallery.addVideoItem('youtube', $(this))" class="addImagesButton">Видео Youtube</a>
+			</form>
+		</div>
+		<div id="mediaListWrapper"></div>
+	</div>
+	<br class="clr" />
+</div>
+<script type="text/javascript">
+	<!--
+	$(document).ready(function(){
+		tree.treetype = 'gallery_tree';
+		tree.gallery = true;
+		tree.clickMethod = 'gallery.showMediaList';
+		tree.init({expandedLevels: 3});
+		gallery.init();
+	});
+	//-->
+</script>

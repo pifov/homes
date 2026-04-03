@@ -1,0 +1,42 @@
+ <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Description" content=""/>
+<meta name="Title" content="Site administration - Entrance"/>
+<title>Site administration - Entrance</title>
+
+<?php 
+	echo Application::$_js->jsHtml();
+	echo Application::$_css->cssHtml();
+?>
+
+</head>
+<body>
+	<div id="mainDiv">
+		<div class="loginForm">
+			<div class="innerWrapper">
+				<div class="title"><?=$this->lang->getText('Вход в системата', 'admin', 0, 'bg_BG')?></div>
+				<div class="formRow">
+					<label for="username"><?=$this->lang->getText('Потребител', 'admin', 0, 'bg_BG')?></label><input type="text" id="username" />
+				</div>
+				<div class="formRow">
+					<label for="userpassword"><?=$this->lang->getText('Парола', 'admin', 0, 'bg_BG')?></label><input type="password" id="userpassword" />
+				</div>
+				<div class="btnRow">
+					<button type="button" id="tryLoginBtn"><?=$this->lang->getText('Вход', 'admin', 0, 'bg_BG')?></button>
+				</div>
+			</div>
+			<div id="errorsWrapper" class="errors"></div>
+		</div>
+	</div>
+	<script type="text/javascript">
+		<!--
+			$(document).ready(function(){
+				admin.setLoginDialog();
+			});
+		//-->
+	</script>
+	<?=Application::$_js->printVariables();?>
+</body>
+</html>

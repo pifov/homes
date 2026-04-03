@@ -1,0 +1,21 @@
+.jqCalendarWrapper {background:#C9C9C9; border-radius:5px; border:solid 1px #999999; padding:3px;}
+.jqCalendarNavigator {background:#e9e9e9; border:solid 1px #cccccc; height:34px; border-radius:3px; position:relative;}
+.jqCalendarNavigator .jqCalendarPrevMonth {position:absolute; top:3px; left:3px; height:26px; width:26px; border-radius:3px; background:#aaaaaa; outline:none;}
+.jqCalendarNavigator .jqCalendarPrevMonth span {position:absolute; width:7px; top:8px; left:9px; border-right: solid 7px #666666; border-top: solid 5px transparent; border-bottom: solid 5px transparent;}
+.jqCalendarNavigator .jqCalendarNextMonth {position:absolute; top:3px; right:3px; height:26px; width:26px; border-radius:3px; background:#aaaaaa; outline:none;}
+.jqCalendarNavigator .jqCalendarNextMonth span {position:absolute; width:7px; top:8px; right:9px; border-left: solid 7px #666666; border-top: solid 5px transparent; border-bottom: solid 5px transparent;}
+.jqCalendarNavigator .jqCalendarPrevMonth:hover,
+.jqCalendarNavigator .jqCalendarNextMonth:hover {background:#cccccc;}
+.jqCalendarNavigator .jqCalendarCurrentMonth {text-align:center; font-size:14px; font-weight:bold; padding-top:6px; color:#515151;}
+
+.jqCalendarWrapper .jqCalendarDays {float:left; background:#e1e1e1; margin:0 2px 2px 0; color:#515151; text-decoration:none; font-size:12px; position:relative;}
+.jqCalendarWrapper .jqCalendarDays span {position:absolute; right:5px; bottom:3px;}
+.jqCalendarWrapper .jqCalendarDays.monthday {border:solid 1px #999999; background:#fefefe;}
+.jqCalendarWrapper .jqCalendarDays.monthday.current {border:solid 1px #F71A12; color:#F71A12;}
+.jqCalendarWrapper .jqCalendarDays.blured {color:#888888;}
+.jqCalendarWrapper .jqCalendarDays.disabled {color:#cccccc;}
+.jqCalendarWrapper .jqCalendarWeekDaysNames {padding:5px; overflow:auto; margin:auto;}
+.jqCalendarWrapper .jqCalendarWeekDaysNames .jqCalendarWeekDays { text-align:center; font-size:12px; font-wieght:bold; float:left; padding:7px 0 0 0; margin:0 2px 2px 0;}
+.jqCalendarWrapper .jqCalendarMonthDays {padding:0 5px 10px 5px; margin:auto;}
+
+.jqCalendarWrapper .jqCalendarDayPopup {width:300px; margin:32px 0 0 0; background:#fefefe; border: solid 1px #ccc; box-shadow:0 0 4px #000; position:absolute; z-index:500}

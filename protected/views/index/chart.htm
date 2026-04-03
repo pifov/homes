@@ -1,0 +1,89 @@
+<div class="flex-container">
+	<div class="locations-list">
+		<?php $this->renderpartial('index/verticalmenu.htm') ?>
+	</div>
+	<div class="data-container-charts">
+		<div class="filter-wrapper">
+			Филтър от <input type="text" id="start_date" value="<?=($this->defaultFilter['diff_hours'] > 0)?$this->defaultFilter['start_date']:''?>" /> до <input type="text" id="end_date" value="<?=($this->defaultFilter['diff_hours'] > 0)?$this->defaultFilter['end_date']:''?>" /> 
+			<a href="javascript:;" class="remove-custom-period-btn <?=$this->custom_period?'':'hidden'?>" title="Връщане към период по подразбиране">
+				<i class="fa fa-times" aria-hidden="true"></i>
+			</a>
+		<?php if ($this->showNav) { 
+			$prevUrl = Application::$baseUrl.'home-'.$this->metricInfo['home_id'].'/chart-'.$this->metricInfo['metric_id'].'.html?period='.($this->period - 1);
+		?>
+		<div class="filter-wrapper">
+			<a href="<?=$prevUrl?>" class="nav-icons"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+			<?php if ($this->period < 0) { 
+				$nextUrl = Application::$baseUrl.'home-'.$this->metricInfo['home_id'].'/chart-'.$this->metricInfo['metric_id'].'.html';
+				if ($this->period + 1 < 0) {
+					$nextUrl .= '?period='.($this->period + 1);
+				}
+			?>
+			<a href="<?=$nextUrl?>" class="nav-icons"><i class="fa fa-chevron-circle-right" aria-hidden="true"></i></a>
+			<?php } ?>
+		</div>
+		<?php } ?>
+
+		<div class="charts-container">
+			<canvas id="canvas"></canvas>
+		</div>
+	</div>
+</div>
+
+<script>
+	var chartData = <?=json_encode($this->chartData)?>;
+	var metricName = '<?=addslashes($this->metricInfo['metric_desc'])?>'
+	var metricNamePrice = '<?=($this->metricInfo['price_applicable'])?", Тотал: ".$this->chartData['total'] . " " . $this->metricInfo['metric_unit_short'] .  " за " . number_format(array_sum($this->chartData['prices']), 2) . " лв.": ", Тотал: ".number_format($this->chartData['total'], 3) . " " . $this->metricInfo['metric_unit_short']?>';
+	var ticksOpt = { suggestedMin: <?=empty($this->metricInfo['min_expected_value'])?0:$this->metricInfo['min_expected_value']?>, suggestedMax: <?=empty($this->metricInfo['max_expected_value'])?0:$this->metricInfo['max_expected_value']?> };
+	var dataSetLabel = '<?=$this->metricInfo['metric_unit']?>';
+	
+	var charts_obj = new Charts(
+		{
+			"dom_element_id": "canvas", 
+			"chart_data": chartData,
+			"metric_name": metricName,
+			"metric_name_price": metricNamePrice,
+			"ticks_options": ticksOpt,
+			"dataset_label": dataSetLabel
+		}
+	);
+	charts_obj.setChartLibrary(Chart);
+	charts_obj.setCookiesLibrary(Cookie);
+
+	$(document).ready(function(){
+		uiObj = new UI({
+			"selectors": {
+				"actionMenuInvoker": [
+					'.vertical-submenu-item'
+				],
+				"addValuesSelectors": [
+					".add_metric_values"
+				],
+			},
+			"afterAddToDB": function(result){
+				if (metric_id == parseInt(result.data.metric_data.metric_id)) {
+					listObj.assembleRow(result.data.metric_data, result.data.metric_info, 'before');
+				}
+			}
+		});
+		
+		uiObj.setMetricDataObj(
+			new Metricdata({
+				"rootUrl": jsVars.rootUrl
+			})
+		)
+		
+		charts_obj.init();
+		$("#start_date, #end_date").keyup(function(e){
+			if ( e.which == 13 ) {
+				charts_obj.setCustomChartPeriod($("#start_date").val(), $("#end_date").val());
+			}
+		});
+		
+		$(".remove-custom-period-btn").click(function(){
+			charts_obj.clearCustomChartPeriod();
+		});
+	});
+	
+	
+</script>

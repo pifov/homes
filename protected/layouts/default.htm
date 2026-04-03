@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<?=Application::$_meta->printTags()?>
+	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+<!--[if lt IE 9]>
+<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<?php 
+	echo Application::$_js->jsHtml();
+	echo Application::$_css->cssHtml();
+?>
+</head>
+<body>
+	<?=$this->contents?>
+	<?php
+		echo Application::$_js->jsHtml('bottom');
+	?>
+</body>
+</html>

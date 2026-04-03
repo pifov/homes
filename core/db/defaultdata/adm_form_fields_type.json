@@ -1,0 +1,114 @@
+{
+	"actions" : ["update", "insert", "delete"],
+	"tableKey": "id",
+	"data": [
+		{
+			"id": 1,
+			"field_type_name": "Текстово поле до 255 знака",
+			"js_object_name": "NULL",
+			"storage_column_name": "value3"
+		},
+		{
+			"id": 2,
+			"field_type_name": "Текстово поле над 255 знака",
+			"js_object_name": "NULL",
+			"storage_column_name": "value4"
+		},
+		{
+			"id": 3,
+			"field_type_name": "Текстово поле над 255 знака (Tinymce)",
+			"js_object_name": "NULL",
+			"storage_column_name": "value4"
+		},
+		{
+			"id": 4,
+			"field_type_name": "Цели числа",
+			"js_object_name": "NULL",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 5,
+			"field_type_name": "Дробни числа",
+			"js_object_name": "NULL",
+			"storage_column_name": "value2"
+		},
+		{
+			"id": 6,
+			"field_type_name": "Снимка (стара - да не се ползва)",
+			"js_object_name": "NULL",
+			"storage_column_name": "value3"
+		},
+		{
+			"id": 7,
+			"field_type_name": "Файл",
+			"js_object_name": "NULL",
+			"storage_column_name": "value3"
+		},
+		{
+			"id": 8,
+			"field_type_name": "Списък от снимки",
+			"js_object_name": "NULL",
+			"storage_column_name": "value3"
+		},
+		{
+			"id": 9,
+			"field_type_name": "Дата и час",
+			"js_object_name": "NULL",
+			"storage_column_name": "value5"
+		},
+		{
+			"id": 10,
+			"field_type_name": "Галерия от раздел галерии",
+			"js_object_name": "NULL",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 11,
+			"field_type_name": "Чекбокс",
+			"js_object_name": "NULL",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 12,
+			"field_type_name": "Филтри",
+			"js_object_name": "NULL",
+			"storage_column_name": "value3"
+		},
+		{
+			"id": 13,
+			"field_type_name": "Подготвен списък",
+			"js_object_name": "NULL",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 14,
+			"field_type_name": "Google Maps Локация",
+			"js_object_name": "Location",
+			"storage_column_name": "value2"
+		},
+		{
+			"id": 15,
+			"field_type_name": "Снимки",
+			"js_object_name": "Images",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 16,
+			"field_type_name": "Поле за сортиране",
+			"js_object_name": "Sorting",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 17,
+			"field_type_name": "Мултиселект",
+			"js_object_name": "Multilist",
+			"storage_column_name": "value1"
+		},
+		{
+			"id": 18,
+			"field_type_name": "Списък от папка",
+			"js_object_name": "Folderselect",
+			"storage_column_name": "value1"
+		}
+	]
+}
